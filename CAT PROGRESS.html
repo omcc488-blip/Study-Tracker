@@ -1,0 +1,487 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&family=DM+Mono:wght@400;500&display=swap');
+*{box-sizing:border-box;margin:0;padding:0;-webkit-font-smoothing:antialiased}
+:root{
+  --bg:#080a0f;--s1:#0e1018;--s2:#131620;
+  --b0:#ffffff07;--b1:#ffffff11;--b2:#ffffff1c;--b3:#ffffff2a;
+  --t0:#eceef6;--t1:#8d96b0;--t2:#4e5670;--t3:#2b3048;
+  --r:6px;--r2:10px;--r3:16px;
+  --clec:#7c9dff;--clec-bg:#10183a;--clec-bd:#243060;
+  --cprac:#f59e3a;--cprac-bg:#221506;--cprac-bd:#4a2e08;
+  --cpyq:#c084fc;--cpyq-bg:#180d28;--cpyq-bd:#3a1860;
+  --crev:#4eeaae;--crev-bg:#071a12;--crev-bd:#0e3828;
+  --cmock:#38bdf8;--cmock-bg:#061520;--cmock-bd:#0c3048;
+  --cdone:#4eeaae;
+}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--t0);min-height:100vh}
+
+/* HEADER */
+.hdr{padding:18px 22px 0;display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px}
+.bmark{width:42px;height:42px;border-radius:var(--r2);background:#2563eb;display:grid;place-items:center;flex-shrink:0}
+.bmark svg{width:22px;height:22px}
+.btext p{font-size:16px;font-weight:500;letter-spacing:-.3px;color:var(--t0)}
+.btext span{font-size:10px;color:var(--t2);font-family:'DM Mono',monospace;letter-spacing:.6px}
+.hstats{display:flex;gap:5px;flex-wrap:wrap;padding-top:3px}
+.hp{background:var(--s1);border:1px solid var(--b1);border-radius:20px;padding:4px 11px;font-size:10.5px;font-family:'DM Mono',monospace;color:var(--t1);display:flex;align-items:center;gap:5px}
+.hpdot{width:5px;height:5px;border-radius:50%}
+
+/* PROGRESS CARDS */
+.pcrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;padding:16px 22px 0}
+.pc{background:var(--s1);border:1px solid var(--b1);border-radius:var(--r3);padding:14px;position:relative;overflow:hidden;transition:border-color .2s}
+.pc:hover{border-color:var(--b2)}
+.pc-lbl{font-size:9px;font-weight:500;letter-spacing:.9px;text-transform:uppercase;color:var(--t2);font-family:'DM Mono',monospace;margin-bottom:8px}
+.pc-num{font-size:24px;font-weight:300;letter-spacing:-1px;line-height:1;margin-bottom:2px}
+.pc-num span{font-size:12px;font-weight:400;color:var(--t2)}
+.pc-sub{font-size:10px;color:var(--t2);margin-bottom:8px}
+.pc-track{height:2px;background:var(--b1);border-radius:2px;overflow:hidden}
+.pc-fill{height:100%;border-radius:2px;transition:width .6s cubic-bezier(.4,0,.2,1)}
+
+/* TOP-LEVEL TABS: QA / DILR / VARC */
+.sec-tabs{padding:18px 22px 0;display:flex;gap:4px;flex-wrap:wrap}
+.stab{background:transparent;border:1px solid transparent;border-radius:var(--r2);padding:7px 18px;font-size:13px;font-weight:400;font-family:'DM Sans',sans-serif;cursor:pointer;color:var(--t2);transition:all .15s}
+.stab:hover{color:var(--t1);background:var(--b0)}
+.stab.on{color:var(--t0);background:var(--s2);border-color:var(--b2)}
+.stab-ct{font-size:10px;font-family:'DM Mono',monospace;background:var(--b1);border-radius:8px;padding:1px 6px;margin-left:4px;color:var(--t2)}
+
+/* SECTION (QA/DILR/VARC) */
+.sec{display:none;padding:14px 22px 0}
+.sec.on{display:block}
+
+/* MODULE SUB-TABS */
+.mod-tabs{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:14px}
+.mtab{background:transparent;border:1px solid var(--b1);border-radius:var(--r);padding:5px 13px;font-size:11.5px;font-family:'DM Mono',monospace;cursor:pointer;color:var(--t2);transition:all .15s}
+.mtab:hover{color:var(--t1);background:var(--b0)}
+.mtab.on{color:var(--t0);background:var(--s2);border-color:var(--b2)}
+
+/* MODULE BODY */
+.modbody{display:none;padding-bottom:28px}
+.modbody.on{display:block}
+
+/* MODULE HEADER */
+.mod-hdr{display:flex;align-items:center;gap:10px;margin-bottom:12px;padding:10px 14px;background:var(--s1);border:1px solid var(--b1);border-radius:var(--r2)}
+.mod-title{font-size:12px;font-weight:500;color:var(--t1);font-family:'DM Mono',monospace;flex:1}
+.mod-prog-wrap{display:flex;align-items:center;gap:7px}
+.mod-pct{font-size:10.5px;color:var(--t2);font-family:'DM Mono',monospace;min-width:26px;text-align:right}
+.mod-bar{width:80px;height:2px;background:var(--b1);border-radius:2px;overflow:hidden}
+.mod-fill{height:100%;border-radius:2px;transition:width .4s}
+
+/* UNIT / CHAPTER */
+.unit{margin-bottom:10px}
+.uhdr{display:flex;align-items:center;gap:10px;padding:10px 14px;background:var(--s1);border:1px solid var(--b1);border-radius:var(--r2) var(--r2) 0 0;cursor:pointer;user-select:none;transition:background .13s}
+.uhdr:hover{background:var(--s2)}
+.uhdr.open{border-bottom-color:transparent}
+.uleft{flex:1;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.uchap{font-size:10px;color:var(--t3);font-family:'DM Mono',monospace;min-width:52px}
+.uname{font-size:12.5px;font-weight:400;color:var(--t0)}
+.uprog{display:flex;align-items:center;gap:7px;margin-right:4px}
+.upct{font-size:10px;color:var(--t2);font-family:'DM Mono',monospace;min-width:26px;text-align:right}
+.ubar{width:50px;height:2px;background:var(--b1);border-radius:2px;overflow:hidden}
+.ufill{height:100%;border-radius:2px;transition:width .4s}
+.chev{display:grid;place-items:center;transition:transform .2s}
+.uhdr.open .chev{transform:rotate(180deg)}
+
+/* TABLE */
+.utbl{border:1px solid var(--b1);border-top:none;border-radius:0 0 var(--r2) var(--r2);overflow-x:auto;background:var(--s1)}
+table{width:100%;border-collapse:collapse;min-width:520px}
+thead tr{border-bottom:1px solid var(--b2)}
+th{padding:7px 10px;font-size:9px;font-weight:500;letter-spacing:.7px;text-transform:uppercase;color:var(--t2);text-align:center;font-family:'DM Mono',monospace;white-space:nowrap;background:var(--s2)}
+th:first-child{text-align:left;min-width:160px}
+tbody tr{border-bottom:1px solid var(--b0);transition:background .1s}
+tbody tr:last-child{border-bottom:none}
+tbody tr:hover:not(.zdone){background:var(--b0)}
+tbody tr.zdone{background:#071a10}
+td{padding:7px 10px;vertical-align:middle;text-align:center}
+td:first-child{text-align:left}
+.tname{font-size:12px;font-weight:400;color:var(--t0)}
+.tcode{font-size:9.5px;color:var(--t3);font-family:'DM Mono',monospace;margin-top:1px}
+.zdone .tname{color:#4eeaae;opacity:.6;text-decoration:line-through;text-decoration-color:#4eeaae33}
+
+/* TICK BUTTONS */
+.ck{width:28px;height:28px;border-radius:var(--r);border:1.5px solid var(--b2);background:transparent;cursor:pointer;display:inline-grid;place-items:center;transition:all .14s}
+.ck svg{width:13px;height:13px;stroke-width:2.5;stroke:var(--t3);fill:none;transition:stroke .14s}
+.ck:hover{background:var(--b0);border-color:var(--b3)}
+.ck:hover svg{stroke:var(--t1)}
+.ck.lec{background:var(--clec-bg);border-color:var(--clec-bd)}.ck.lec svg{stroke:var(--clec)}
+.ck.prac{background:var(--cprac-bg);border-color:var(--cprac-bd)}.ck.prac svg{stroke:var(--cprac)}
+.ck.pyq{background:var(--cpyq-bg);border-color:var(--cpyq-bd)}.ck.pyq svg{stroke:var(--cpyq)}
+.ck.rev{background:var(--crev-bg);border-color:var(--crev-bd)}.ck.rev svg{stroke:var(--crev)}
+.ck.mock{background:var(--cmock-bg);border-color:var(--cmock-bd)}.ck.mock svg{stroke:var(--cmock)}
+
+/* NOTES & DONE */
+.ni{background:transparent;border:1px solid var(--b1);border-radius:var(--r);color:var(--t1);font-size:11px;padding:4px 7px;font-family:'DM Sans',sans-serif;width:80px;outline:none;transition:border .14s}
+.ni:focus{border-color:var(--b2);background:var(--b0)}
+.ni::placeholder{color:var(--t3)}
+.db{padding:4px 11px;border-radius:var(--r);border:1px solid var(--b1);background:transparent;color:var(--t2);font-size:11px;font-family:'DM Sans',sans-serif;cursor:pointer;transition:all .14s;white-space:nowrap;display:inline-flex;align-items:center;gap:4px}
+.db:hover{background:var(--crev-bg);border-color:var(--crev-bd);color:var(--cdone)}
+.db.on{background:var(--crev-bg);border-color:var(--crev-bd);color:var(--cdone)}
+.db .dbck svg{width:13px;height:13px;stroke-width:2.8;fill:none;stroke:currentColor}
+
+/* LEGEND */
+.legend{display:flex;gap:12px;flex-wrap:wrap;padding:12px 22px 0}
+.li{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--t2)}
+.lck{width:15px;height:15px;border-radius:4px;display:grid;place-items:center}
+.lck svg{width:9px;height:9px;stroke-width:2.8;fill:none}
+</style>
+
+<div style="background:var(--bg);min-height:100vh;padding-bottom:40px">
+<div class="hdr">
+  <div class="brand">
+    <div class="bmark">
+      <svg viewBox="0 0 24 24" fill="none"><path d="M12 3L2 8l10 5 10-5-10-5z" stroke="white" stroke-width="1.8" stroke-linejoin="round" fill="white" fill-opacity="0.15"/><path d="M2 8v8" stroke="white" stroke-width="1.8" stroke-linecap="round"/><path d="M6 10.5v5.5c0 1.5 2.5 3 6 3s6-1.5 6-3v-5.5" stroke="white" stroke-width="1.8" stroke-linecap="round"/><circle cx="20" cy="8" r="1" fill="white"/><path d="M20 9v4" stroke="white" stroke-width="1.8" stroke-linecap="round"/></svg>
+    </div>
+    <div class="btext">
+      <p>Tracker for Om</p>
+      <span>CAT 2026 · IMS PREP</span>
+    </div>
+  </div>
+  <div class="hstats" id="hstats"></div>
+</div>
+
+<div class="pcrow" id="pcrow"></div>
+
+<div class="legend">
+  <div class="li"><div class="lck" style="background:#10183a;border:1px solid #243060"><svg><polyline points="1,5 4,8 9,1" stroke="#7c9dff"/></svg></div>Lecture</div>
+  <div class="li"><div class="lck" style="background:#221506;border:1px solid #4a2e08"><svg><polyline points="1,5 4,8 9,1" stroke="#f59e3a"/></svg></div>Practice</div>
+  <div class="li"><div class="lck" style="background:#180d28;border:1px solid #3a1860"><svg><polyline points="1,5 4,8 9,1" stroke="#c084fc"/></svg></div>PYQs</div>
+  <div class="li"><div class="lck" style="background:#071a12;border:1px solid #0e3828"><svg><polyline points="1,5 4,8 9,1" stroke="#4eeaae"/></svg></div>Revision</div>
+  <div class="li"><div class="lck" style="background:#061520;border:1px solid #0c3048"><svg><polyline points="1,5 4,8 9,1" stroke="#38bdf8"/></svg></div>Mock</div>
+</div>
+
+<div class="sec-tabs" id="secTabs"></div>
+<div id="secWrap"></div>
+</div>
+
+<script>
+const TICK=`<svg viewBox="0 0 14 14" fill="none"><polyline points="1.5,7 5.5,11 12.5,3" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const DASH=`<svg viewBox="0 0 14 14" fill="none"><line x1="2" y1="7" x2="12" y2="7" stroke-width="2.2" stroke-linecap="round"/></svg>`;
+const CHEV=`<svg width="12" height="12" viewBox="0 0 12 12" fill="none"><polyline points="2,4 6,8 10,4" stroke="#4e5670" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+
+// ── DATA: exactly from your IMS syllabus PDF ──
+const DATA = [
+  {
+    id:'qa', name:'QA', full:'Quantitative Ability', acc:'#7c9dff',
+    modules:[
+      { id:'qa1', name:'Module 1', chapters:[
+        {code:'QA-Intro', name:'Introduction to QA-DI'},
+        {code:'QA-1.1',  name:'Properties of Numbers'},
+        {code:'QA-1.2',  name:'Divisibility and Factors'},
+        {code:'QA-1.3',  name:'HCF and LCM'},
+        {code:'QA-1.4',  name:'Linear and Quadratic Equations'},
+        {code:'QA-1.5',  name:'Percentages'},
+        {code:'QA-1.6',  name:'Ratio, Proportion and Variation'},
+        {code:'QA-1.7',  name:'Profit and Loss'},
+        {code:'QA-1.8',  name:'Simple and Compound Interest'},
+        {code:'QA-1.9',  name:'Means and Weighted Averages'},
+      ]},
+      { id:'qa2', name:'Module 2', chapters:[
+        {code:'QA-2.1',  name:'Work, Pipes & Cistern'},
+        {code:'QA-2.2',  name:'Time, Speed and Distance'},
+        {code:'QA-2.3',  name:'TSD Applications - I'},
+        {code:'QA-2.4',  name:'TSD Applications - II'},
+        {code:'QA-2.5',  name:'Advanced Linear and Quadratic Equations'},
+        {code:'QA-2.6',  name:'Polynomials'},
+        {code:'QA-2.7',  name:'Indices and Surds'},
+        {code:'QA-2.8',  name:'Logarithms'},
+        {code:'QA-2.9',  name:'Set Theory'},
+        {code:'QA-2.10', name:'Sequences & Series'},
+      ]},
+      { id:'qa3', name:'Module 3', chapters:[
+        {code:'QA-3.1',  name:'Triangles - I'},
+        {code:'QA-3.2',  name:'Triangles - II'},
+        {code:'QA-3.3',  name:'Quadrilaterals & Polygons'},
+        {code:'QA-3.4',  name:'Circles - I'},
+        {code:'QA-3.5',  name:'Circles - II'},
+        {code:'QA-3.6',  name:'3-Dimensional Figures and Mensuration'},
+        {code:'QA-3.7',  name:'Trigonometry'},
+        {code:'QA-3.8',  name:'Misc-Geometry'},
+      ]},
+      { id:'qa4', name:'Module 4', chapters:[
+        {code:'QA-4.1',  name:'Cartesian Coordinate System, Equation of a Line'},
+        {code:'QA-4.2',  name:'Plotting of Algebraic Functions & Maxima and Minima'},
+        {code:'QA-4.3',  name:'Functions & Graphs'},
+        {code:'QA-4.4',  name:'Inequalities'},
+        {code:'QA-4.5',  name:'Basic P&C - I'},
+        {code:'QA-4.6',  name:'Basic P&C - II'},
+        {code:'QA-4.7',  name:'Probability'},
+        {code:'QA-4.8',  name:'Applications of P&C, Probability'},
+        {code:'QA-4.9',  name:'Factorial & Base System'},
+        {code:'QA-4.10', name:'Cyclicity and Remainders'},
+      ]},
+    ]
+  },
+  {
+    id:'di', name:'DILR', full:'Data Interpretation & Logical Reasoning', acc:'#f59e3a',
+    modules:[
+      { id:'di1', name:'Module 1', chapters:[
+        {code:'DI-1.1',  name:'Basics of Data Interpretation'},
+        {code:'DI-1.2',  name:'Calculation Based DI'},
+        {code:'LR-1.1',  name:'Types of Arrangements'},
+        {code:'LR-1.2',  name:'Conditionalities & Grouping'},
+      ]},
+      { id:'di2', name:'Module 2', chapters:[
+        {code:'DI-2.1',  name:'Deductive Reasoning 1'},
+        {code:'DI-2.2',  name:'Deductive Reasoning 2'},
+        {code:'DI-2.3',  name:'Venn Diagrams'},
+        {code:'LR-2.1',  name:'Relationships, Coding and Logical Statements'},
+        {code:'LR-2.2',  name:'Tournaments'},
+      ]},
+      { id:'di3', name:'Module 3', chapters:[
+        {code:'DI-3.1',  name:'Observation and Calculation Based Sets'},
+        {code:'DI-3.2',  name:'Data Interpretation Misc Sets'},
+        {code:'LR-3.1',  name:'Puzzles'},
+        {code:'LR-3.2',  name:'LR-Misc Sets'},
+      ]},
+      { id:'di4', name:'Module 4', chapters:[
+        {code:'DI-4.1',  name:'Data Interpretation Misc Sets - II'},
+        {code:'LR-4.1',  name:'Logical Reasoning Misc Sets'},
+        {code:'LR-4.2',  name:'Cubes — Cutting and Painting'},
+      ]},
+      { id:'di5', name:'Module 5', chapters:[
+        {code:'LR-5.1',  name:'Logical Reasoning - 1'},
+        {code:'LR-5.2',  name:'Logical Reasoning - 2'},
+        {code:'DS-5.1',  name:'Data Sufficiency'},
+        {code:'VisR-5.1',name:'Visual Reasoning'},
+      ]},
+    ]
+  },
+  {
+    id:'va', name:'VARC', full:'Verbal Ability & Reading Comprehension', acc:'#4eeaae',
+    modules:[
+      { id:'va1', name:'Module 1', chapters:[
+        {code:'VA-1.1',  name:'Introduction to VA-RC'},
+        {code:'VA-1.2',  name:'Reading for Purpose'},
+        {code:'VA-1.3',  name:'Summary Questions'},
+        {code:'VA-1.4',  name:'Source, Style & Tone'},
+        {code:'VA-1.5',  name:'Specific Questions'},
+      ]},
+      { id:'va2', name:'Module 2', chapters:[
+        {code:'VA-2.1',  name:'Critical Reasoning: Argument Structure, Inference & Assumptions'},
+        {code:'VA-2.2',  name:'Critical Reasoning: Strengthen/Weaken/Parallel/Paradox'},
+        {code:'VA-2.3',  name:'Reading Comprehension: Inference, Logical Structure & Application'},
+        {code:'VA-2.4',  name:'Reading Comprehension Practice 1'},
+        {code:'VA-2.5',  name:'Critical Reasoning: Practice'},
+      ]},
+      { id:'va3', name:'Module 3', chapters:[
+        {code:'VA-3.1',  name:'Essential VA Skills'},
+        {code:'VA-3.2',  name:'Jumbled Paragraphs'},
+        {code:'VA-3.3',  name:'Odd Sentence Questions'},
+        {code:'VA-3.4',  name:'Summary Questions'},
+        {code:'VA-3.5',  name:'VA Practice 1'},
+      ]},
+      { id:'va4', name:'Module 4', chapters:[
+        {code:'VA-4.1',  name:'Abstract Passages'},
+        {code:'VA-4.2',  name:'Complex Stems / CAT-like RC'},
+        {code:'VA-4.3',  name:'Paragraph Completion'},
+        {code:'VA-4.4',  name:'Verbal Ability: Practice 2'},
+        {code:'VA-4.5',  name:'Reading Comprehension: Practice 2'},
+      ]},
+      { id:'va5', name:'Module 5', chapters:[
+        {code:'VA-5.1',  name:'Syllogisms'},
+        {code:'VA-5.2',  name:'FIJ, Implicit Statements, Probably True/False'},
+        {code:'VA-5.3',  name:'Arguments, Course of Action, Cause-Effect'},
+      ]},
+    ]
+  }
+];
+
+const COLS=[
+  {k:'lec',l:'Lecture',cls:'lec'},
+  {k:'prac',l:'Practice',cls:'prac'},
+  {k:'pyq',l:'PYQs',cls:'pyq'},
+  {k:'rev',l:'Revision',cls:'rev'},
+  {k:'mock',l:'Mock',cls:'mock'},
+];
+
+const ls={
+  g:k=>{try{return localStorage.getItem(k)}catch{return null}},
+  s:(k,v)=>{try{localStorage.setItem(k,v)}catch{}}
+};
+const ck=(s,m,c,col)=>`om26_${s}_${m}_${c}_${col}`;
+const dk=(s,m,c)=>`om26_done_${s}_${m}_${c}`;
+const nk=(s,m,c)=>`om26_note_${s}_${m}_${c}`;
+
+function cntMod(sid,mid){
+  const sec=DATA.find(s=>s.id===sid);
+  const mod=sec.modules.find(m=>m.id===mid);
+  let tot=mod.chapters.length, dn=0;
+  mod.chapters.forEach((_,ci)=>{if(ls.g(dk(sid,mid,ci))==='1')dn++});
+  return{tot,dn};
+}
+function cntSec(sid){
+  const sec=DATA.find(s=>s.id===sid);
+  let tot=0,dn=0;
+  sec.modules.forEach(m=>{const r=cntMod(sid,m.id);tot+=r.tot;dn+=r.dn});
+  return{tot,dn};
+}
+
+function buildRow(sid,mid,ci,chap){
+  const isDone=ls.g(dk(sid,mid,ci))==='1';
+  const note=(ls.g(nk(sid,mid,ci))||'').replace(/"/g,'&quot;');
+  const cks=COLS.map(c=>{
+    const on=ls.g(ck(sid,mid,ci,c.k))==='1';
+    return `<td><button class="ck ${on?c.cls:''}" data-s="${sid}" data-m="${mid}" data-c="${ci}" data-k="${c.k}" data-cls="${c.cls}" title="${c.l}">${TICK}</button></td>`;
+  }).join('');
+  return `<tr id="row_${sid}_${mid}_${ci}" class="${isDone?'zdone':''}">
+    <td><div class="tname">${chap.name}</div><div class="tcode">${chap.code}</div></td>
+    ${cks}
+    <td><input class="ni" placeholder="notes…" value="${note}" data-s="${sid}" data-m="${mid}" data-c="${ci}"></td>
+    <td><button class="db ${isDone?'on':''}" data-s="${sid}" data-m="${mid}" data-c="${ci}">
+      <span class="dbck">${isDone?TICK:DASH}</span>${isDone?'Done':'Mark done'}
+    </button></td>
+  </tr>`;
+}
+
+function buildModBody(sec, mod){
+  return `<table>
+    <thead><tr>
+      <th>Chapter</th>
+      ${COLS.map(c=>`<th>${c.l}</th>`).join('')}
+      <th>Notes</th><th>Status</th>
+    </tr></thead>
+    <tbody>${mod.chapters.map((ch,ci)=>buildRow(sec.id,mod.id,ci,ch)).join('')}</tbody>
+  </table>`;
+}
+
+function buildSection(sec){
+  const totalChaps=sec.modules.reduce((a,m)=>a+m.chapters.length,0);
+  let html=`<div class="sec" id="sec_${sec.id}">`;
+  // module sub-tabs
+  html+=`<div class="mod-tabs" id="mtabs_${sec.id}">`;
+  sec.modules.forEach((m,mi)=>{
+    const{tot,dn}=cntMod(sec.id,m.id);
+    html+=`<button class="mtab ${mi===0?'on':''}" data-s="${sec.id}" data-mi="${mi}" data-mid="${m.id}" onclick="switchMod('${sec.id}',${mi})">${m.name} <span style="font-size:9px;opacity:.5">${dn}/${tot}</span></button>`;
+  });
+  html+=`</div>`;
+  // module bodies
+  sec.modules.forEach((m,mi)=>{
+    const{tot,dn}=cntMod(sec.id,m.id);
+    const pct=tot?Math.round(dn/tot*100):0;
+    html+=`<div class="modbody ${mi===0?'on':''}" id="mod_${sec.id}_${m.id}">
+      <div class="mod-hdr">
+        <span class="mod-title">${sec.name} · ${m.name} — ${m.chapters.length} chapters</span>
+        <div class="mod-prog-wrap">
+          <span class="mod-pct" id="modpct_${sec.id}_${m.id}">${pct}%</span>
+          <div class="mod-bar"><div class="mod-fill" id="modfill_${sec.id}_${m.id}" style="width:${pct}%;background:${sec.acc}"></div></div>
+        </div>
+      </div>
+      <div class="utbl">${buildModBody(sec,m)}</div>
+    </div>`;
+  });
+  html+=`</div>`;
+  return html;
+}
+
+function switchMod(sid,mi){
+  const sec=DATA.find(s=>s.id===sid);
+  document.querySelectorAll(`#mtabs_${sid} .mtab`).forEach((t,i)=>t.classList.toggle('on',i===mi));
+  sec.modules.forEach(m=>{
+    const el=document.getElementById(`mod_${sid}_${m.id}`);
+    if(el)el.classList.toggle('on',false);
+  });
+  const targetMod=sec.modules[mi];
+  const el=document.getElementById(`mod_${sid}_${targetMod.id}`);
+  if(el)el.classList.add('on');
+}
+
+function switchSec(idx){
+  document.querySelectorAll('.stab').forEach((t,i)=>t.classList.toggle('on',i===idx));
+  document.querySelectorAll('.sec').forEach((s,i)=>s.classList.toggle('on',i===idx));
+}
+
+function refreshAll(){
+  let tAll=0,dAll=0;
+  DATA.forEach(sec=>{
+    const{tot,dn}=cntSec(sec.id);tAll+=tot;dAll+=dn;
+    const pct=tot?Math.round(dn/tot*100):0;
+    const f=document.getElementById(`pcf_${sec.id}`);
+    const n=document.getElementById(`pcn_${sec.id}`);
+    const sb=document.getElementById(`pcs_${sec.id}`);
+    if(f)f.style.width=pct+'%';
+    if(n)n.innerHTML=`${pct}<span>%</span>`;
+    if(sb)sb.textContent=`${dn}/${tot} done`;
+    sec.modules.forEach(m=>{
+      const{tot:mt,dn:md}=cntMod(sec.id,m.id);
+      const mp=mt?Math.round(md/mt*100):0;
+      const mf=document.getElementById(`modfill_${sec.id}_${m.id}`);
+      const mpt=document.getElementById(`modpct_${sec.id}_${m.id}`);
+      if(mf){mf.style.width=mp+'%';mf.style.background=sec.acc}
+      if(mpt)mpt.textContent=mp+'%';
+      // update sub-tab label
+      const tabs=document.querySelectorAll(`#mtabs_${sec.id} .mtab`);
+      tabs.forEach(t=>{
+        if(t.dataset.mid===m.id){
+          t.innerHTML=`${m.name} <span style="font-size:9px;opacity:.5">${md}/${mt}</span>`;
+        }
+      });
+    });
+  });
+  const op=tAll?Math.round(dAll/tAll*100):0;
+  const of=document.getElementById('ovf');const on2=document.getElementById('ovn');const os=document.getElementById('ovs');
+  if(of)of.style.width=op+'%';
+  if(on2)on2.innerHTML=`${op}<span>%</span>`;
+  if(os)os.textContent=`${dAll}/${tAll} done`;
+  const hs=document.getElementById('hstats');
+  if(hs)hs.innerHTML=DATA.map(s=>{const{tot,dn}=cntSec(s.id);return`<div class="hp"><div class="hpdot" style="background:${s.acc}"></div>${s.name} ${dn}/${tot}</div>`}).join('')+`<div class="hp"><div class="hpdot" style="background:#e05a7b"></div>Total ${dAll}/${tAll}</div>`;
+}
+
+// BUILD
+const stabs=document.getElementById('secTabs');
+const sw=document.getElementById('secWrap');
+const pr=document.getElementById('pcrow');
+
+// progress cards
+pr.innerHTML=DATA.map(s=>{
+  const{tot,dn}=cntSec(s.id);const pct=tot?Math.round(dn/tot*100):0;
+  return`<div class="pc">
+    <div class="pc-lbl">${s.name}</div>
+    <div class="pc-num" id="pcn_${s.id}">${pct}<span>%</span></div>
+    <div class="pc-sub" id="pcs_${s.id}">${dn}/${tot} done</div>
+    <div class="pc-track"><div class="pc-fill" id="pcf_${s.id}" style="width:${pct}%;background:${s.acc}"></div></div>
+  </div>`;
+}).join('')+`<div class="pc">
+  <div class="pc-lbl">Overall</div>
+  <div class="pc-num" id="ovn">0<span>%</span></div>
+  <div class="pc-sub" id="ovs">0/0 done</div>
+  <div class="pc-track"><div class="pc-fill" id="ovf" style="width:0%;background:linear-gradient(90deg,#7c9dff,#4eeaae)"></div></div>
+</div>`;
+
+// section tabs + bodies
+DATA.forEach((s,i)=>{
+  const tot=s.modules.reduce((a,m)=>a+m.chapters.length,0);
+  const t=document.createElement('button');
+  t.className='stab'+(i===0?' on':'');
+  t.innerHTML=`${s.name}<span class="stab-ct">${tot}</span>`;
+  t.onclick=()=>switchSec(i);
+  stabs.appendChild(t);
+  sw.innerHTML+=buildSection(s);
+});
+document.querySelector('.sec').classList.add('on');
+refreshAll();
+
+// Event delegation
+<script type="module">
+  // Import the functions you need from the SDKs you need
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/12.14.0/firebase-app.js";
+  import { getAnalytics } from "https://www.gstatic.com/firebasejs/12.14.0/firebase-analytics.js";
+  // TODO: Add SDKs for Firebase products that you want to use
+  // https://firebase.google.com/docs/web/setup#available-libraries
+
+  // Your web app's Firebase configuration
+  // For Firebase JS SDK v7.20.0 and later, measurementId is optional
+  const firebaseConfig = {
+    apiKey: "AIzaSyBaYAa5j6EVAo4GwYtpmyFKEy56rI_oPZI",
+    authDomain: "study-tracker-17fd9.firebaseapp.com",
+    databaseURL: "https://study-tracker-17fd9-default-rtdb.firebaseio.com",
+    projectId: "study-tracker-17fd9",
+    storageBucket: "study-tracker-17fd9.firebasestorage.app",
+    messagingSenderId: "511141077888",
+    appId: "1:511141077888:web:87701c553605f7f95ed765",
+    measurementId: "G-J3CR3WGBJ8"
+  };
+
+  // Initialize Firebase
+  const app = initializeApp(firebaseConfig);
+  const analytics = getAnalytics(app);
+</script>
